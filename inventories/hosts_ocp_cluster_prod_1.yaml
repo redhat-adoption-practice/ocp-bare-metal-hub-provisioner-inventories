@@ -1,0 +1,27 @@
+---
+all:
+  children:
+    dc_1:
+      children:
+        env_prod:
+          children:
+            provisioners:
+              hosts:
+                provisioner: {}
+            cluster_prod_1:
+              children:
+                openshift_nodes:
+                  children:
+                    bootstraps:
+                      hosts:
+                        bootstrap:
+                    masters:
+                      hosts:
+                        control-0: {}
+                        control-1: {}
+                        control-2: {}
+                    workers:
+                      hosts:
+                        worker-0: {}
+                        worker-1: {}
+                        worker-2: {}
