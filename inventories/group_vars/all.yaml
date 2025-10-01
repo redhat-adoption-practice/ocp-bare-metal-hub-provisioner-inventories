@@ -1,1 +1,94 @@
 ---
+provisioner_host_container_runtime: podman
+
+# Base file locations for the playbook, must be writable to the user running ansible-playbook
+home_dir: "{{ lookup('env', 'HOME') }}"
+base_dir: "{{ home_dir }}/provisioner/{{ cluster.name }}"
+installer_dir: "{{ base_dir }}/installer_dir"
+bin_dir: "{{ base_dir }}/bin"
+config_dir: "{{ base_dir }}/config"
+iso_tmp_dir: "{{ base_dir }}/iso"
+build_dir: "{{ base_dir }}/build"
+
+# provisioner host settings
+provisioner_host_packages:
+  - httpd
+  - tmux
+  - git
+  - genisoimage
+  - xorriso
+  - podman
+  - syslinux
+  - git
+  - libvirt
+  - python3-libvirt
+  - python3-lxml
+  - qemu-kvm
+  - mkisofs
+  - python3-devel
+  - jq
+  - runc
+  - ipmitool
+  - dhcp-client
+
+provisioner_host_services:
+  - httpd
+
+isolinux_files:
+  - vesamenu.c32
+  - isolinux.bin
+  - ldlinux.c32
+  - libcom32.c32
+
+provisioner_ssh_public_key: "{{ secret_sshkey }}"
+
+# Cluster Network Settings
+nameservers:
+  - TODO
+  - TODO
+
+ntp_servers:
+  - TODO
+  - TODO
+
+sdn_settings:
+  ipsec_enabled: true
+  machine_network:
+    cidr: 10.75.250.192/26
+  service_network:
+    cidr: 172.30.0.0/16
+  cluster_network:
+    cidr: 10.128.0.0/14
+    host_prefix: 23
+customize_network_operator_config: true
+
+# Bootstrap VM Settings
+
+image_content_sources:
+  source1:
+    source: quay.io/openshift-release-dev/ocp-v4.0-art-dev
+    mirror: "{{ repo_mirror }}/openshift/release"
+  source2:
+    source: quay.io/openshift-release-dev/ocp-release
+    mirror: "{{ repo_mirror }}/openshift/release-images"
+
+images:
+  baremetal_os_image: "{{ os_mirror }}/{{ os_image }}"
+  release_image: "{{ repo_mirror }}/openshift/release-images:4.19.1-x86_64"
+
+# Openshift Sources and Pull Secret
+source_urls:
+  installer: "{{ source_mirror }}/openshift-baremetal-install"
+  client: " {{ source_mirror }}/oc"
+
+# Node provisioning settings, may be overwritten in host_vars per-node
+wipe_disks: false
+
+# Pull secret may be added to secret.yml instead, comment out if moved.
+pull_secret: "{{ secret_pullsecret }}"
+tls_additional_cas: []
+
+# Set to true to store cluster credentials to HashiCorp Vault 
+use_hashi_vault: false
+vault_url: 
+vault_cert: 
