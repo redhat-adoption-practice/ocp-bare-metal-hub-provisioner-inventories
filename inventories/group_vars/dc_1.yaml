@@ -1,2 +1,14 @@
 ---
 datacenter_name: dc-1
+
+# HTTP Proxy Settings
+proxy_enabled: false
+proxy_url: 
+proxy_env:
+  http_proxy: "{{ proxy_url }}"
+  https_proxy: "{{ proxy_url }}"
+no_proxy: "" # comma seperated subnets ex: 10.0.0.0/24,10.0.42.0/24
+
+repo_mirror: ""
+os_mirror: ""
+source_mirror: ""

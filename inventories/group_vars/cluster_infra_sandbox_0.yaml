@@ -1,1 +1,31 @@
 ---
+# General cluster settings
+cluster:
+  name: infra-sandbox-0
+  base_dns_domain: TODO
+  fips_mode: false
+  vips:
+    api:
+      - TODO
+    ingress:
+      - TODO
+
+rootDeviceHints: "HPE NS204i-u Gen11 Boot Controller"
+bootMode: UEFI
+
+# OCP Version
+ocp_version_maj: "4"
+ocp_version_min: "18"
+ocp_version_patch: "3"
+ocp_version_maj_min: "{{ ocp_version_maj }}.{{ ocp_version_min }}"
+ocp_version_maj_min_patch: "{{ ocp_version_maj }}.{{ ocp_version_min }}.{{ ocp_version_patch }}"
+
+disconnected_installation: false
+
+os_image:  TODO
+
+bootstrap:
+  static_ip: TODO
+  static_gateway: TODO
+  static_dns: TODO
+  
